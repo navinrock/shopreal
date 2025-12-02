@@ -1,54 +1,50 @@
 <section class="featured-collection">
   <div class="fc-header">
-    <h2>Featured Collection</h2>
-    <p>Explore our best-selling products hand-picked for you.</p>
+    <h2>{{ section.settings.heading }}</h2>
+    <p>{{ section.settings.text }}</p>
   </div>
 
   <div class="fc-grid">
-    <!-- Product Card 1 -->
-    <div class="fc-item">
-      <div class="fc-image">
-        <img src="https://via.placeholder.com/400" alt="Product 1">
-      </div>
-      <h3 class="fc-title">Product Name 1</h3>
-      <p class="fc-price">$99.00</p>
-      <a href="#" class="fc-btn">Shop Now</a>
-    </div>
 
-    <!-- Product Card 2 -->
-    <div class="fc-item">
-      <div class="fc-image">
-        <img src="https://via.placeholder.com/400" alt="Product 2">
+    {%- for collection_product in section.settings.featured_collection.products -%}
+      <div class="fc-item">
+        <div class="fc-image">
+          <img src="{{ collection_product.featured_image |  image_url: width: 400  }}" alt=" {{ collection_product.title }}">
+        </div>
+        <h3 class="fc-title">{{ collection_product.title }}</h3>
+        <p class="fc-price">{{ collection_product.price }}</p>
+        <a href="{{ collection_product.url }}" class="fc-btn">Shop Now</a>
       </div>
-      <h3 class="fc-title">Product Name 2</h3>
-      <p class="fc-price">$79.00</p>
-      <a href="#" class="fc-btn">Shop Now</a>
-    </div>
-
-    <!-- Product Card 3 -->
-    <div class="fc-item">
-      <div class="fc-image">
-        <img src="https://via.placeholder.com/400" alt="Product 3">
-      </div>
-      <h3 class="fc-title">Product Name 3</h3>
-      <p class="fc-price">$59.00</p>
-      <a href="#" class="fc-btn">Shop Now</a>
-    </div>
+    {%- endfor -%}
   </div>
 </section>
 
 {% schema %}
-    {
-        "name": "Featured Collection",
-        "settings": [
-        
-        ],
-        "presets": [
-            {
-                "name": "Featured Collection"
-            }
-        ]
-    }
+  {
+    "name": "Featured Collection",
+    "settings": [
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading",
+        "default": "Featured Collection"
+      }, {
+        "type": "text",
+        "id": "text",
+        "label": "Text",
+        "default": "Explore our best-selling products hand-picked for you."
+      }, {
+        "type": "collection",
+        "id": "featured_collection",
+        "label": "Featured Collection"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Featured Collection"
+      }
+    ]
+  }
 {% endschema %}
 
 
@@ -58,7 +54,8 @@
     padding: 50px 20px;
     max-width: 1200px;
     margin: auto;
-    font-family: Arial, sans-serif;
+    font-family: Arial
+    , sans-serif;
   }
 
   /* Header */

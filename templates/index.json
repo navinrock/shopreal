@@ -18,7 +18,11 @@
     "featured_collection_YTxLyw": {
       "type": "featured-collection",
       "name": "Featured Collection",
-      "settings": {}
+      "settings": {
+        "heading": "Featured Collection",
+        "text": "Explore our top best-selling products hand-picked for you.",
+        "featured_collection": "cars"
+      }
     }
   },
   "order": [

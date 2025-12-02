@@ -1,0 +1,149 @@
+<div class="product-page">
+  
+  <!-- LEFT: PRODUCT GALLERY -->
+  <div class="gallery">
+    <div class="main-image">
+      <img id="mainImage" src="{{ product.featured_image | image_url: width: 500 }}" alt="Product">
+    </div>
+
+    <div class="thumbnails">
+
+    {% for media in product.media %}
+         <img onclick="changeImage(this)" src="{{ media.preview_imge |  image_url: width:200 }}" alt="">
+    {% endfor %}
+    
+     
+    </div>
+  </div>
+
+  <!-- RIGHT: PRODUCT INFO -->
+  <div class="product-info">
+    <h1 class="title">{{  product.title}}</h1>
+    <p class="price">{{  product.price |  money_without_currency}}</p>
+    <p class="desc">
+      This is a clean and modern product page layout. Replace with your description.
+    </p>
+
+    <div class="quantity-wrap">
+      <label>Qty:</label>
+      <input type="number" min="1" value="1" class="quantity">
+    </div>
+
+    <button class="add-to-cart">Add to Cart</button>
+  </div>
+
+</div>
+
+<script>
+  function changeImage(element) {
+    document.getElementById("mainImage").src = element.src;
+  }
+</script>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  padding: 40px;
+  background: #f7f7f7;
+}
+
+.product-page {
+  display: flex;
+  gap: 40px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.gallery {
+  width: 50%;
+}
+
+.main-image img {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+}
+
+.thumbnails {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.thumbnails img {
+  width: 80px;
+  cursor: pointer;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  transition: 0.2s;
+}
+
+.thumbnails img:hover {
+  border-color: #333;
+}
+
+.product-info {
+  width: 50%;
+}
+
+.title {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.price {
+  font-size: 24px;
+  color: #e63946;
+  margin-bottom: 20px;
+}
+
+.desc {
+  font-size: 16px;
+  margin-bottom: 30px;
+}
+
+.add-to-cart {
+  padding: 14px 26px;
+  background: #111;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.add-to-cart:hover {
+  background: #333;
+}
+.quantity-wrap {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.quantity-wrap label {
+  font-size: 16px;
+  margin-right: 10px;
+}
+
+.quantity {
+  width: 70px;
+  padding: 8px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .product-page {
+    flex-direction: column;
+  }
+
+  .gallery,
+  .product-info {
+    width: 100%;
+  }
+}
+</style>
