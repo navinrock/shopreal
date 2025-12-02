@@ -1,0 +1,20 @@
+[
+    {
+        "name": "theme_info",
+        "theme_name": "Shop Real",
+        "theme_version": "1.0.0",
+        "theme_author": "Navin",
+        "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+        "theme_support_url": "https://support.shopify.com/"
+    },
+    {
+        "name": "Store Settings",
+        "setting": [
+            {
+                "type": "image_picker",
+                "label": "Logo",
+                "id": "logo"
+            }
+        ]
+    }
+]
